@@ -1,9 +1,13 @@
-networkx
-scikit-learn
-numpy
-pandas
-matplotlib
-lingam
-flask
-requests
-PyYAML
+# Python 3.12. Exact versions that reproduce the stored results byte-for-byte:
+# the binary-action TIG partitions are sensitive to numpy floating-point details,
+# and other numpy versions change a few greedy-modularity merges.
+numpy==1.26.4
+pandas==3.0.1
+matplotlib==3.8.2
+networkx==3.2.1
+scikit-learn==1.8.0
+PyYAML==6.0.3
+# notebooks
+ipykernel==7.2.0
+ipython==9.11.0
+nbconvert

@@ -1,4 +1,48 @@
-workflow_simulator/
-66e55b6e7d6816b1b1f32663/
+# Allowlist: everything is ignored except the code, configs and results needed to
+# reproduce the paper / thesis Ch. 5 results (see README.md). Add new files below.
+/*
+
+!/.gitignore
+!/README.md
+!/AGENTS.md
+!/requirements.txt
+!/.claude/
+/.claude/settings.local.json
+
+# Analytical (GPS) model, partitioning and TIG
+!/gps_model.py
+!/partitioning.py
+!/evaluate_equilibriums.py
+
+# Failure example (Sec. 4.1); needs the external workflow_simulator repo (see README.md)
+!/queueing_game_simulator.ipynb
+!/results/
+/results/*
+!/results/queueing_game_p_stay_0p2/
+!/results/queueing_game_p_stay_1p0/
+
+# Main results: Nash-equilibrium evaluation of agent partitions
+!/equilibrium_analysis/
+/equilibrium_analysis/*
+!/equilibrium_analysis/generate_topology_dataset.py
+!/equilibrium_analysis/evaluate_topology_equilibriums.py
+!/equilibrium_analysis/plot_topology_equilibriums_results.ipynb
+!/equilibrium_analysis/config.yaml
+!/equilibrium_analysis/config_multinode_binary.yaml
+!/equilibrium_analysis/config_multinode_ternary.yaml
+!/equilibrium_analysis/config_singlenode_ternary.yaml
+!/equilibrium_analysis/topologies/
+/equilibrium_analysis/topologies/*
+!/equilibrium_analysis/topologies/topologies_M1-5_N1-5_S2_cap20_seed42.json
+!/equilibrium_analysis/topologies/topologies_M1-8_N1-1_S2_cap20_seed42.json
+!/equilibrium_analysis/results/
+/equilibrium_analysis/results/*
+!/equilibrium_analysis/results/M1-5_N1-5_S2_cap20_seed42_capfrac0.4-0.8-1.2_eq-drop_lat1500_adm1/
+!/equilibrium_analysis/results/M1-8_N1-1_S2_cap20_seed42_capfrac0.4-0.8-1.2_eq-drop_lat1500_adm1/
+!/equilibrium_analysis/results/M1-5_N1-5_S2_cap20_seed42_capfrac0.4-0.8-1.2_eq-drop_lat1500_adm1_A1-2-3_tig-abs_noshortcut/
+!/equilibrium_analysis/results/M1-8_N1-1_S2_cap20_seed42_capfrac0.4-0.8-1.2_eq-drop_lat1500_adm1_Mmax7_A1-2-3_tig-abs_res0.25_noshortcut/
+
+# Never tracked, anywhere
 __pycache__/
-.venv/
+.ipynb_checkpoints/
+.DS_Store

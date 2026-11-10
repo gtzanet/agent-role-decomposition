@@ -255,6 +255,34 @@ class GPSModel:
 
         return {"C": C, "lam_in": lam_in, "lam_eff": lam_eff, "rho_s": rho_s, "rho_wf": rho_wf}
 
+    def capacity_grid(self, task_ids: list) -> tuple:
+        """Capacities C_s for every joint replica profile, vectorised.
+
+        Profiles are enumerated in the same order as
+        itertools.product(*[A_s for s in task_ids]); services outside task_ids
+        stay at their baseline replicas. Same formula as compute_service_stats.
+
+        Returns (dims, C) with C of shape (n_profiles, len(task_ids)).
+        """
+        dims = [len(self.services[s]["A"]) for s in task_ids]
+        idx = np.indices(dims).reshape(len(dims), -1).T
+        pos = {sid: k for k, sid in enumerate(task_ids)}
+        r = {sid: np.full(idx.shape[0], float(svc["r_base"])) for sid, svc in self.services.items()}
+        for k, sid in enumerate(task_ids):
+            r[sid] = np.asarray(self.services[sid]["A"], dtype=float)[idx[:, k]]
+
+        C = np.zeros((idx.shape[0], len(task_ids)))
+        for n, sids in self.node_services.items():
+            if not sids:
+                continue
+            R_n = sum(r[s] for s in sids)
+            eff_f = self.f[n] - self.delta * R_n
+            for sid in sids:
+                if sid in pos:
+                    with np.errstate(divide="ignore", invalid="ignore"):
+                        C[:, pos[sid]] = np.where(eff_f > 0, r[sid] * eff_f / (self.L * R_n), 0.0)
+        return dims, C
+
     @property
     def baseline_assignment(self) -> dict:
         return {sid: svc["r_base"] for sid, svc in self.services.items()}

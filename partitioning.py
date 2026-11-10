@@ -32,11 +32,19 @@ def partition_task_ids(
     n_agents: int,
     w: Optional[np.ndarray] = None,
     seed: Optional[int] = None,
+    resolution: float = 1.0,
+    small_shortcut: bool = True,
 ) -> Dict[int, List[int]]:
     """Partition model task IDs into agent groups.
 
     For TIG algorithms (greedy_modularity, spectral, kernighan_lin), a weight
     matrix ``w`` is required. Topology baselines use the model structure alone.
+
+    resolution: modularity resolution gamma for greedy_modularity; values
+      below 1 favour larger communities.
+    small_shortcut: when True, TIG algorithms return one agent per task
+      whenever n_tasks <= n_agents. greedy_modularity does not use n_agents,
+      so pass False to always partition on ``w``.
     """
 
     task_ids = list(model.task_ids)
@@ -62,7 +70,7 @@ def partition_task_ids(
             groups[int(model.services[task_id]["workflow"])].append(task_id)
         return {index: sorted(group) for index, group in enumerate(sorted(groups.values(), key=min))}
 
-    if n_tasks <= n_agents:
+    if small_shortcut and n_tasks <= n_agents:
         return {index: [task_id] for index, task_id in enumerate(task_ids)}
 
     if w is None:
@@ -76,7 +84,7 @@ def partition_task_ids(
         if w.sum() == 0:
             return {index: [task_id] for index, task_id in enumerate(task_ids)}
         graph = nx.from_numpy_array(w)
-        communities = list(greedy_modularity_communities(graph, weight="weight"))
+        communities = list(greedy_modularity_communities(graph, weight="weight", resolution=resolution))
         return {index: [task_ids[i] for i in community] for index, community in enumerate(_sort_communities([list(c) for c in communities]))}
 
     if algorithm == "spectral":

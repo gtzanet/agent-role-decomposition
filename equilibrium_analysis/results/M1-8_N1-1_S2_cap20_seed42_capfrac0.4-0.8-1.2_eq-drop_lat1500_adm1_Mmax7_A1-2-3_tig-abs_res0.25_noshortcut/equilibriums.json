@@ -1,0 +1,2851 @@
+{
+  "M1_N1": [
+    {
+      "topology_idx": 0,
+      "lambda": 142.85714285714286,
+      "lambda_capacity_fraction": 0.4,
+      "mapping": {
+        "w0_s0": "n0",
+        "w0_s1": "n0"
+      },
+      "per_node": {
+        "assignment": {
+          "0": [
+            0,
+            1
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 9,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      },
+      "all_in_one": {
+        "assignment": {
+          "0": [
+            0,
+            1
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 9,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      },
+      "all_separate": {
+        "assignment": {
+          "0": [
+            0
+          ],
+          "1": [
+            1
+          ]
+        },
+        "n_agents": 2,
+        "n_profiles": 9,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      },
+      "per_workflow": {
+        "assignment": {
+          "0": [
+            0,
+            1
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 9,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      },
+      "tig_greedy_modularity": {
+        "assignment": {
+          "0": [
+            0,
+            1
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 9,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      }
+    },
+    {
+      "topology_idx": 0,
+      "lambda": 285.7142857142857,
+      "lambda_capacity_fraction": 0.8,
+      "mapping": {
+        "w0_s0": "n0",
+        "w0_s1": "n0"
+      },
+      "per_node": {
+        "assignment": {
+          "0": [
+            0,
+            1
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 9,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      },
+      "all_in_one": {
+        "assignment": {
+          "0": [
+            0,
+            1
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 9,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      },
+      "all_separate": {
+        "assignment": {
+          "0": [
+            0
+          ],
+          "1": [
+            1
+          ]
+        },
+        "n_agents": 2,
+        "n_profiles": 9,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      },
+      "per_workflow": {
+        "assignment": {
+          "0": [
+            0,
+            1
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 9,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      },
+      "tig_greedy_modularity": {
+        "assignment": {
+          "0": [
+            0,
+            1
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 9,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      }
+    },
+    {
+      "topology_idx": 0,
+      "lambda": 428.57142857142856,
+      "lambda_capacity_fraction": 1.2,
+      "mapping": {
+        "w0_s0": "n0",
+        "w0_s1": "n0"
+      },
+      "per_node": {
+        "assignment": {
+          "0": [
+            0,
+            1
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 9,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.783333,
+        "avg_U": 0.783333
+      },
+      "all_in_one": {
+        "assignment": {
+          "0": [
+            0,
+            1
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 9,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.783333,
+        "avg_U": 0.783333
+      },
+      "all_separate": {
+        "assignment": {
+          "0": [
+            0
+          ],
+          "1": [
+            1
+          ]
+        },
+        "n_agents": 2,
+        "n_profiles": 9,
+        "n_equilibria": 1,
+        "PoA": 1.146341,
+        "worst_U": 0.683333,
+        "avg_U": 0.683333
+      },
+      "per_workflow": {
+        "assignment": {
+          "0": [
+            0,
+            1
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 9,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.783333,
+        "avg_U": 0.783333
+      },
+      "tig_greedy_modularity": {
+        "assignment": {
+          "0": [
+            0,
+            1
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 9,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.783333,
+        "avg_U": 0.783333
+      }
+    }
+  ],
+  "M2_N1": [
+    {
+      "topology_idx": 0,
+      "lambda": 71.42857142857143,
+      "lambda_capacity_fraction": 0.4,
+      "mapping": {
+        "w0_s0": "n0",
+        "w0_s1": "n0",
+        "w1_s0": "n0",
+        "w1_s1": "n0"
+      },
+      "per_node": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 81,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      },
+      "all_in_one": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 81,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      },
+      "all_separate": {
+        "assignment": {
+          "0": [
+            0
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            3
+          ]
+        },
+        "n_agents": 4,
+        "n_profiles": 81,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      },
+      "per_workflow": {
+        "assignment": {
+          "0": [
+            0,
+            1
+          ],
+          "1": [
+            2,
+            3
+          ]
+        },
+        "n_agents": 2,
+        "n_profiles": 81,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      },
+      "tig_greedy_modularity": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 81,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      }
+    },
+    {
+      "topology_idx": 0,
+      "lambda": 142.85714285714286,
+      "lambda_capacity_fraction": 0.8,
+      "mapping": {
+        "w0_s0": "n0",
+        "w0_s1": "n0",
+        "w1_s0": "n0",
+        "w1_s1": "n0"
+      },
+      "per_node": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 81,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      },
+      "all_in_one": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 81,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      },
+      "all_separate": {
+        "assignment": {
+          "0": [
+            0
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            3
+          ]
+        },
+        "n_agents": 4,
+        "n_profiles": 81,
+        "n_equilibria": 1,
+        "PoA": 1.25,
+        "worst_U": 0.8,
+        "avg_U": 0.8
+      },
+      "per_workflow": {
+        "assignment": {
+          "0": [
+            0,
+            1
+          ],
+          "1": [
+            2,
+            3
+          ]
+        },
+        "n_agents": 2,
+        "n_profiles": 81,
+        "n_equilibria": 1,
+        "PoA": 1.25,
+        "worst_U": 0.8,
+        "avg_U": 0.8
+      },
+      "tig_greedy_modularity": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 81,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      }
+    },
+    {
+      "topology_idx": 0,
+      "lambda": 214.28571428571428,
+      "lambda_capacity_fraction": 1.2,
+      "mapping": {
+        "w0_s0": "n0",
+        "w0_s1": "n0",
+        "w1_s0": "n0",
+        "w1_s1": "n0"
+      },
+      "per_node": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 81,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.733333,
+        "avg_U": 0.733333
+      },
+      "all_in_one": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 81,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.733333,
+        "avg_U": 0.733333
+      },
+      "all_separate": {
+        "assignment": {
+          "0": [
+            0
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            3
+          ]
+        },
+        "n_agents": 4,
+        "n_profiles": 81,
+        "n_equilibria": 1,
+        "PoA": 1.375,
+        "worst_U": 0.533333,
+        "avg_U": 0.533333
+      },
+      "per_workflow": {
+        "assignment": {
+          "0": [
+            0,
+            1
+          ],
+          "1": [
+            2,
+            3
+          ]
+        },
+        "n_agents": 2,
+        "n_profiles": 81,
+        "n_equilibria": 1,
+        "PoA": 1.375,
+        "worst_U": 0.533333,
+        "avg_U": 0.533333
+      },
+      "tig_greedy_modularity": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 81,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.733333,
+        "avg_U": 0.733333
+      }
+    }
+  ],
+  "M3_N1": [
+    {
+      "topology_idx": 0,
+      "lambda": 47.61904761904762,
+      "lambda_capacity_fraction": 0.4,
+      "mapping": {
+        "w0_s0": "n0",
+        "w0_s1": "n0",
+        "w1_s0": "n0",
+        "w1_s1": "n0",
+        "w2_s0": "n0",
+        "w2_s1": "n0"
+      },
+      "per_node": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 729,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      },
+      "all_in_one": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 729,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      },
+      "all_separate": {
+        "assignment": {
+          "0": [
+            0
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            3
+          ],
+          "4": [
+            4
+          ],
+          "5": [
+            5
+          ]
+        },
+        "n_agents": 6,
+        "n_profiles": 729,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      },
+      "per_workflow": {
+        "assignment": {
+          "0": [
+            0,
+            1
+          ],
+          "1": [
+            2,
+            3
+          ],
+          "2": [
+            4,
+            5
+          ]
+        },
+        "n_agents": 3,
+        "n_profiles": 729,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      },
+      "tig_greedy_modularity": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 729,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      }
+    },
+    {
+      "topology_idx": 0,
+      "lambda": 95.23809523809524,
+      "lambda_capacity_fraction": 0.8,
+      "mapping": {
+        "w0_s0": "n0",
+        "w0_s1": "n0",
+        "w1_s0": "n0",
+        "w1_s1": "n0",
+        "w2_s0": "n0",
+        "w2_s1": "n0"
+      },
+      "per_node": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 729,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      },
+      "all_in_one": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 729,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      },
+      "all_separate": {
+        "assignment": {
+          "0": [
+            0
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            3
+          ],
+          "4": [
+            4
+          ],
+          "5": [
+            5
+          ]
+        },
+        "n_agents": 6,
+        "n_profiles": 729,
+        "n_equilibria": 1,
+        "PoA": 1.73913,
+        "worst_U": 0.575,
+        "avg_U": 0.575
+      },
+      "per_workflow": {
+        "assignment": {
+          "0": [
+            0,
+            1
+          ],
+          "1": [
+            2,
+            3
+          ],
+          "2": [
+            4,
+            5
+          ]
+        },
+        "n_agents": 3,
+        "n_profiles": 729,
+        "n_equilibria": 1,
+        "PoA": 1.73913,
+        "worst_U": 0.575,
+        "avg_U": 0.575
+      },
+      "tig_greedy_modularity": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 729,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      }
+    },
+    {
+      "topology_idx": 0,
+      "lambda": 142.85714285714286,
+      "lambda_capacity_fraction": 1.2,
+      "mapping": {
+        "w0_s0": "n0",
+        "w0_s1": "n0",
+        "w1_s0": "n0",
+        "w1_s1": "n0",
+        "w2_s0": "n0",
+        "w2_s1": "n0"
+      },
+      "per_node": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 729,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.683333,
+        "avg_U": 0.683333
+      },
+      "all_in_one": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 729,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.683333,
+        "avg_U": 0.683333
+      },
+      "all_separate": {
+        "assignment": {
+          "0": [
+            0
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            3
+          ],
+          "4": [
+            4
+          ],
+          "5": [
+            5
+          ]
+        },
+        "n_agents": 6,
+        "n_profiles": 729,
+        "n_equilibria": 1,
+        "PoA": 1.782609,
+        "worst_U": 0.383333,
+        "avg_U": 0.383333
+      },
+      "per_workflow": {
+        "assignment": {
+          "0": [
+            0,
+            1
+          ],
+          "1": [
+            2,
+            3
+          ],
+          "2": [
+            4,
+            5
+          ]
+        },
+        "n_agents": 3,
+        "n_profiles": 729,
+        "n_equilibria": 1,
+        "PoA": 1.782609,
+        "worst_U": 0.383333,
+        "avg_U": 0.383333
+      },
+      "tig_greedy_modularity": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 729,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.683333,
+        "avg_U": 0.683333
+      }
+    }
+  ],
+  "M4_N1": [
+    {
+      "topology_idx": 0,
+      "lambda": 35.714285714285715,
+      "lambda_capacity_fraction": 0.4,
+      "mapping": {
+        "w0_s0": "n0",
+        "w0_s1": "n0",
+        "w1_s0": "n0",
+        "w1_s1": "n0",
+        "w2_s0": "n0",
+        "w2_s1": "n0",
+        "w3_s0": "n0",
+        "w3_s1": "n0"
+      },
+      "per_node": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 6561,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      },
+      "all_in_one": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 6561,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      },
+      "all_separate": {
+        "assignment": {
+          "0": [
+            0
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            3
+          ],
+          "4": [
+            4
+          ],
+          "5": [
+            5
+          ],
+          "6": [
+            6
+          ],
+          "7": [
+            7
+          ]
+        },
+        "n_agents": 8,
+        "n_profiles": 6561,
+        "n_equilibria": 1,
+        "PoA": 1.428571,
+        "worst_U": 0.7,
+        "avg_U": 0.7
+      },
+      "per_workflow": {
+        "assignment": {
+          "0": [
+            0,
+            1
+          ],
+          "1": [
+            2,
+            3
+          ],
+          "2": [
+            4,
+            5
+          ],
+          "3": [
+            6,
+            7
+          ]
+        },
+        "n_agents": 4,
+        "n_profiles": 6561,
+        "n_equilibria": 1,
+        "PoA": 1.428571,
+        "worst_U": 0.7,
+        "avg_U": 0.7
+      },
+      "tig_greedy_modularity": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 6561,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      }
+    },
+    {
+      "topology_idx": 0,
+      "lambda": 71.42857142857143,
+      "lambda_capacity_fraction": 0.8,
+      "mapping": {
+        "w0_s0": "n0",
+        "w0_s1": "n0",
+        "w1_s0": "n0",
+        "w1_s1": "n0",
+        "w2_s0": "n0",
+        "w2_s1": "n0",
+        "w3_s0": "n0",
+        "w3_s1": "n0"
+      },
+      "per_node": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 6561,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.95,
+        "avg_U": 0.95
+      },
+      "all_in_one": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 6561,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.95,
+        "avg_U": 0.95
+      },
+      "all_separate": {
+        "assignment": {
+          "0": [
+            0
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            3
+          ],
+          "4": [
+            4
+          ],
+          "5": [
+            5
+          ],
+          "6": [
+            6
+          ],
+          "7": [
+            7
+          ]
+        },
+        "n_agents": 8,
+        "n_profiles": 6561,
+        "n_equilibria": 1,
+        "PoA": 2.714286,
+        "worst_U": 0.35,
+        "avg_U": 0.35
+      },
+      "per_workflow": {
+        "assignment": {
+          "0": [
+            0,
+            1
+          ],
+          "1": [
+            2,
+            3
+          ],
+          "2": [
+            4,
+            5
+          ],
+          "3": [
+            6,
+            7
+          ]
+        },
+        "n_agents": 4,
+        "n_profiles": 6561,
+        "n_equilibria": 1,
+        "PoA": 2.714286,
+        "worst_U": 0.35,
+        "avg_U": 0.35
+      },
+      "tig_greedy_modularity": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 6561,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.95,
+        "avg_U": 0.95
+      }
+    },
+    {
+      "topology_idx": 0,
+      "lambda": 107.14285714285714,
+      "lambda_capacity_fraction": 1.2,
+      "mapping": {
+        "w0_s0": "n0",
+        "w0_s1": "n0",
+        "w1_s0": "n0",
+        "w1_s1": "n0",
+        "w2_s0": "n0",
+        "w2_s1": "n0",
+        "w3_s0": "n0",
+        "w3_s1": "n0"
+      },
+      "per_node": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 6561,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.633333,
+        "avg_U": 0.633333
+      },
+      "all_in_one": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 6561,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.633333,
+        "avg_U": 0.633333
+      },
+      "all_separate": {
+        "assignment": {
+          "0": [
+            0
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            3
+          ],
+          "4": [
+            4
+          ],
+          "5": [
+            5
+          ],
+          "6": [
+            6
+          ],
+          "7": [
+            7
+          ]
+        },
+        "n_agents": 8,
+        "n_profiles": 6561,
+        "n_equilibria": 1,
+        "PoA": 2.714286,
+        "worst_U": 0.233333,
+        "avg_U": 0.233333
+      },
+      "per_workflow": {
+        "assignment": {
+          "0": [
+            0,
+            1
+          ],
+          "1": [
+            2,
+            3
+          ],
+          "2": [
+            4,
+            5
+          ],
+          "3": [
+            6,
+            7
+          ]
+        },
+        "n_agents": 4,
+        "n_profiles": 6561,
+        "n_equilibria": 1,
+        "PoA": 2.714286,
+        "worst_U": 0.233333,
+        "avg_U": 0.233333
+      },
+      "tig_greedy_modularity": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 6561,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.633333,
+        "avg_U": 0.633333
+      }
+    }
+  ],
+  "M5_N1": [
+    {
+      "topology_idx": 0,
+      "lambda": 28.571428571428573,
+      "lambda_capacity_fraction": 0.4,
+      "mapping": {
+        "w0_s0": "n0",
+        "w0_s1": "n0",
+        "w1_s0": "n0",
+        "w1_s1": "n0",
+        "w2_s0": "n0",
+        "w2_s1": "n0",
+        "w3_s0": "n0",
+        "w3_s1": "n0",
+        "w4_s0": "n0",
+        "w4_s1": "n0"
+      },
+      "per_node": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 59049,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      },
+      "all_in_one": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 59049,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      },
+      "all_separate": {
+        "assignment": {
+          "0": [
+            0
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            3
+          ],
+          "4": [
+            4
+          ],
+          "5": [
+            5
+          ],
+          "6": [
+            6
+          ],
+          "7": [
+            7
+          ],
+          "8": [
+            8
+          ],
+          "9": [
+            9
+          ]
+        },
+        "n_agents": 10,
+        "n_profiles": 59049,
+        "n_equilibria": 1,
+        "PoA": 4.0,
+        "worst_U": 0.25,
+        "avg_U": 0.25
+      },
+      "per_workflow": {
+        "assignment": {
+          "0": [
+            0,
+            1
+          ],
+          "1": [
+            2,
+            3
+          ],
+          "2": [
+            4,
+            5
+          ],
+          "3": [
+            6,
+            7
+          ],
+          "4": [
+            8,
+            9
+          ]
+        },
+        "n_agents": 5,
+        "n_profiles": 59049,
+        "n_equilibria": 80,
+        "PoA": 2.14876,
+        "worst_U": 0.465385,
+        "avg_U": 0.465385
+      },
+      "tig_greedy_modularity": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 59049,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      }
+    },
+    {
+      "topology_idx": 0,
+      "lambda": 57.142857142857146,
+      "lambda_capacity_fraction": 0.8,
+      "mapping": {
+        "w0_s0": "n0",
+        "w0_s1": "n0",
+        "w1_s0": "n0",
+        "w1_s1": "n0",
+        "w2_s0": "n0",
+        "w2_s1": "n0",
+        "w3_s0": "n0",
+        "w3_s1": "n0",
+        "w4_s0": "n0",
+        "w4_s1": "n0"
+      },
+      "per_node": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 59049,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.875,
+        "avg_U": 0.875
+      },
+      "all_in_one": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 59049,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.875,
+        "avg_U": 0.875
+      },
+      "all_separate": {
+        "assignment": {
+          "0": [
+            0
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            3
+          ],
+          "4": [
+            4
+          ],
+          "5": [
+            5
+          ],
+          "6": [
+            6
+          ],
+          "7": [
+            7
+          ],
+          "8": [
+            8
+          ],
+          "9": [
+            9
+          ]
+        },
+        "n_agents": 10,
+        "n_profiles": 59049,
+        "n_equilibria": 1,
+        "PoA": 7.0,
+        "worst_U": 0.125,
+        "avg_U": 0.125
+      },
+      "per_workflow": {
+        "assignment": {
+          "0": [
+            0,
+            1
+          ],
+          "1": [
+            2,
+            3
+          ],
+          "2": [
+            4,
+            5
+          ],
+          "3": [
+            6,
+            7
+          ],
+          "4": [
+            8,
+            9
+          ]
+        },
+        "n_agents": 5,
+        "n_profiles": 59049,
+        "n_equilibria": 80,
+        "PoA": 3.760331,
+        "worst_U": 0.232692,
+        "avg_U": 0.232692
+      },
+      "tig_greedy_modularity": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 59049,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.875,
+        "avg_U": 0.875
+      }
+    },
+    {
+      "topology_idx": 0,
+      "lambda": 85.71428571428571,
+      "lambda_capacity_fraction": 1.2,
+      "mapping": {
+        "w0_s0": "n0",
+        "w0_s1": "n0",
+        "w1_s0": "n0",
+        "w1_s1": "n0",
+        "w2_s0": "n0",
+        "w2_s1": "n0",
+        "w3_s0": "n0",
+        "w3_s1": "n0",
+        "w4_s0": "n0",
+        "w4_s1": "n0"
+      },
+      "per_node": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 59049,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.583333,
+        "avg_U": 0.583333
+      },
+      "all_in_one": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 59049,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.583333,
+        "avg_U": 0.583333
+      },
+      "all_separate": {
+        "assignment": {
+          "0": [
+            0
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            3
+          ],
+          "4": [
+            4
+          ],
+          "5": [
+            5
+          ],
+          "6": [
+            6
+          ],
+          "7": [
+            7
+          ],
+          "8": [
+            8
+          ],
+          "9": [
+            9
+          ]
+        },
+        "n_agents": 10,
+        "n_profiles": 59049,
+        "n_equilibria": 1,
+        "PoA": 7.0,
+        "worst_U": 0.083333,
+        "avg_U": 0.083333
+      },
+      "per_workflow": {
+        "assignment": {
+          "0": [
+            0,
+            1
+          ],
+          "1": [
+            2,
+            3
+          ],
+          "2": [
+            4,
+            5
+          ],
+          "3": [
+            6,
+            7
+          ],
+          "4": [
+            8,
+            9
+          ]
+        },
+        "n_agents": 5,
+        "n_profiles": 59049,
+        "n_equilibria": 80,
+        "PoA": 3.760331,
+        "worst_U": 0.155128,
+        "avg_U": 0.155128
+      },
+      "tig_greedy_modularity": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 59049,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.583333,
+        "avg_U": 0.583333
+      }
+    }
+  ],
+  "M6_N1": [
+    {
+      "topology_idx": 0,
+      "lambda": 23.80952380952381,
+      "lambda_capacity_fraction": 0.4,
+      "mapping": {
+        "w0_s0": "n0",
+        "w0_s1": "n0",
+        "w1_s0": "n0",
+        "w1_s1": "n0",
+        "w2_s0": "n0",
+        "w2_s1": "n0",
+        "w3_s0": "n0",
+        "w3_s1": "n0",
+        "w4_s0": "n0",
+        "w4_s1": "n0",
+        "w5_s0": "n0",
+        "w5_s1": "n0"
+      },
+      "per_node": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 531441,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      },
+      "all_in_one": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 531441,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      },
+      "all_separate": {
+        "assignment": {
+          "0": [
+            0
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            3
+          ],
+          "4": [
+            4
+          ],
+          "5": [
+            5
+          ],
+          "6": [
+            6
+          ],
+          "7": [
+            7
+          ],
+          "8": [
+            8
+          ],
+          "9": [
+            9
+          ],
+          "10": [
+            10
+          ],
+          "11": [
+            11
+          ]
+        },
+        "n_agents": 12,
+        "n_profiles": 531441,
+        "n_equilibria": 793,
+        "PoA": Infinity,
+        "worst_U": 0.0,
+        "avg_U": 0.15684
+      },
+      "per_workflow": {
+        "assignment": {
+          "0": [
+            0,
+            1
+          ],
+          "1": [
+            2,
+            3
+          ],
+          "2": [
+            4,
+            5
+          ],
+          "3": [
+            6,
+            7
+          ],
+          "4": [
+            8,
+            9
+          ],
+          "5": [
+            10,
+            11
+          ]
+        },
+        "n_agents": 6,
+        "n_profiles": 531441,
+        "n_equilibria": 2160,
+        "PoA": 3.5,
+        "worst_U": 0.285714,
+        "avg_U": 0.304762
+      },
+      "tig_greedy_modularity": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 531441,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      }
+    },
+    {
+      "topology_idx": 0,
+      "lambda": 47.61904761904762,
+      "lambda_capacity_fraction": 0.8,
+      "mapping": {
+        "w0_s0": "n0",
+        "w0_s1": "n0",
+        "w1_s0": "n0",
+        "w1_s1": "n0",
+        "w2_s0": "n0",
+        "w2_s1": "n0",
+        "w3_s0": "n0",
+        "w3_s1": "n0",
+        "w4_s0": "n0",
+        "w4_s1": "n0",
+        "w5_s0": "n0",
+        "w5_s1": "n0"
+      },
+      "per_node": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 531441,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.8,
+        "avg_U": 0.8
+      },
+      "all_in_one": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 531441,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.8,
+        "avg_U": 0.8
+      },
+      "all_separate": {
+        "assignment": {
+          "0": [
+            0
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            3
+          ],
+          "4": [
+            4
+          ],
+          "5": [
+            5
+          ],
+          "6": [
+            6
+          ],
+          "7": [
+            7
+          ],
+          "8": [
+            8
+          ],
+          "9": [
+            9
+          ],
+          "10": [
+            10
+          ],
+          "11": [
+            11
+          ]
+        },
+        "n_agents": 12,
+        "n_profiles": 531441,
+        "n_equilibria": 793,
+        "PoA": Infinity,
+        "worst_U": 0.0,
+        "avg_U": 0.07842
+      },
+      "per_workflow": {
+        "assignment": {
+          "0": [
+            0,
+            1
+          ],
+          "1": [
+            2,
+            3
+          ],
+          "2": [
+            4,
+            5
+          ],
+          "3": [
+            6,
+            7
+          ],
+          "4": [
+            8,
+            9
+          ],
+          "5": [
+            10,
+            11
+          ]
+        },
+        "n_agents": 6,
+        "n_profiles": 531441,
+        "n_equilibria": 2160,
+        "PoA": 5.6,
+        "worst_U": 0.142857,
+        "avg_U": 0.152381
+      },
+      "tig_greedy_modularity": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 531441,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.8,
+        "avg_U": 0.8
+      }
+    },
+    {
+      "topology_idx": 0,
+      "lambda": 71.42857142857143,
+      "lambda_capacity_fraction": 1.2,
+      "mapping": {
+        "w0_s0": "n0",
+        "w0_s1": "n0",
+        "w1_s0": "n0",
+        "w1_s1": "n0",
+        "w2_s0": "n0",
+        "w2_s1": "n0",
+        "w3_s0": "n0",
+        "w3_s1": "n0",
+        "w4_s0": "n0",
+        "w4_s1": "n0",
+        "w5_s0": "n0",
+        "w5_s1": "n0"
+      },
+      "per_node": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 531441,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.533333,
+        "avg_U": 0.533333
+      },
+      "all_in_one": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 531441,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.533333,
+        "avg_U": 0.533333
+      },
+      "all_separate": {
+        "assignment": {
+          "0": [
+            0
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            3
+          ],
+          "4": [
+            4
+          ],
+          "5": [
+            5
+          ],
+          "6": [
+            6
+          ],
+          "7": [
+            7
+          ],
+          "8": [
+            8
+          ],
+          "9": [
+            9
+          ],
+          "10": [
+            10
+          ],
+          "11": [
+            11
+          ]
+        },
+        "n_agents": 12,
+        "n_profiles": 531441,
+        "n_equilibria": 793,
+        "PoA": Infinity,
+        "worst_U": 0.0,
+        "avg_U": 0.05228
+      },
+      "per_workflow": {
+        "assignment": {
+          "0": [
+            0,
+            1
+          ],
+          "1": [
+            2,
+            3
+          ],
+          "2": [
+            4,
+            5
+          ],
+          "3": [
+            6,
+            7
+          ],
+          "4": [
+            8,
+            9
+          ],
+          "5": [
+            10,
+            11
+          ]
+        },
+        "n_agents": 6,
+        "n_profiles": 531441,
+        "n_equilibria": 2160,
+        "PoA": 5.6,
+        "worst_U": 0.095238,
+        "avg_U": 0.101587
+      },
+      "tig_greedy_modularity": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 531441,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.533333,
+        "avg_U": 0.533333
+      }
+    }
+  ],
+  "M7_N1": [
+    {
+      "topology_idx": 0,
+      "lambda": 20.408163265306122,
+      "lambda_capacity_fraction": 0.4,
+      "mapping": {
+        "w0_s0": "n0",
+        "w0_s1": "n0",
+        "w1_s0": "n0",
+        "w1_s1": "n0",
+        "w2_s0": "n0",
+        "w2_s1": "n0",
+        "w3_s0": "n0",
+        "w3_s1": "n0",
+        "w4_s0": "n0",
+        "w4_s1": "n0",
+        "w5_s0": "n0",
+        "w5_s1": "n0",
+        "w6_s0": "n0",
+        "w6_s1": "n0"
+      },
+      "per_node": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 4782969,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      },
+      "all_in_one": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 4782969,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      },
+      "all_separate": {
+        "assignment": {
+          "0": [
+            0
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            3
+          ],
+          "4": [
+            4
+          ],
+          "5": [
+            5
+          ],
+          "6": [
+            6
+          ],
+          "7": [
+            7
+          ],
+          "8": [
+            8
+          ],
+          "9": [
+            9
+          ],
+          "10": [
+            10
+          ],
+          "11": [
+            11
+          ],
+          "12": [
+            12
+          ],
+          "13": [
+            13
+          ]
+        },
+        "n_agents": 14,
+        "n_profiles": 4782969,
+        "n_equilibria": 29695,
+        "PoA": Infinity,
+        "worst_U": 0.0,
+        "avg_U": 0.001969
+      },
+      "per_workflow": {
+        "assignment": {
+          "0": [
+            0,
+            1
+          ],
+          "1": [
+            2,
+            3
+          ],
+          "2": [
+            4,
+            5
+          ],
+          "3": [
+            6,
+            7
+          ],
+          "4": [
+            8,
+            9
+          ],
+          "5": [
+            10,
+            11
+          ],
+          "6": [
+            12,
+            13
+          ]
+        },
+        "n_agents": 7,
+        "n_profiles": 4782969,
+        "n_equilibria": 5037,
+        "PoA": Infinity,
+        "worst_U": 0.0,
+        "avg_U": 0.115783
+      },
+      "tig_greedy_modularity": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 4782969,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 1.0,
+        "avg_U": 1.0
+      }
+    },
+    {
+      "topology_idx": 0,
+      "lambda": 40.816326530612244,
+      "lambda_capacity_fraction": 0.8,
+      "mapping": {
+        "w0_s0": "n0",
+        "w0_s1": "n0",
+        "w1_s0": "n0",
+        "w1_s1": "n0",
+        "w2_s0": "n0",
+        "w2_s1": "n0",
+        "w3_s0": "n0",
+        "w3_s1": "n0",
+        "w4_s0": "n0",
+        "w4_s1": "n0",
+        "w5_s0": "n0",
+        "w5_s1": "n0",
+        "w6_s0": "n0",
+        "w6_s1": "n0"
+      },
+      "per_node": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 4782969,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.725,
+        "avg_U": 0.725
+      },
+      "all_in_one": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 4782969,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.725,
+        "avg_U": 0.725
+      },
+      "all_separate": {
+        "assignment": {
+          "0": [
+            0
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            3
+          ],
+          "4": [
+            4
+          ],
+          "5": [
+            5
+          ],
+          "6": [
+            6
+          ],
+          "7": [
+            7
+          ],
+          "8": [
+            8
+          ],
+          "9": [
+            9
+          ],
+          "10": [
+            10
+          ],
+          "11": [
+            11
+          ],
+          "12": [
+            12
+          ],
+          "13": [
+            13
+          ]
+        },
+        "n_agents": 14,
+        "n_profiles": 4782969,
+        "n_equilibria": 29695,
+        "PoA": Infinity,
+        "worst_U": 0.0,
+        "avg_U": 0.000985
+      },
+      "per_workflow": {
+        "assignment": {
+          "0": [
+            0,
+            1
+          ],
+          "1": [
+            2,
+            3
+          ],
+          "2": [
+            4,
+            5
+          ],
+          "3": [
+            6,
+            7
+          ],
+          "4": [
+            8,
+            9
+          ],
+          "5": [
+            10,
+            11
+          ],
+          "6": [
+            12,
+            13
+          ]
+        },
+        "n_agents": 7,
+        "n_profiles": 4782969,
+        "n_equilibria": 5037,
+        "PoA": Infinity,
+        "worst_U": 0.0,
+        "avg_U": 0.057892
+      },
+      "tig_greedy_modularity": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 4782969,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.725,
+        "avg_U": 0.725
+      }
+    },
+    {
+      "topology_idx": 0,
+      "lambda": 61.224489795918366,
+      "lambda_capacity_fraction": 1.2,
+      "mapping": {
+        "w0_s0": "n0",
+        "w0_s1": "n0",
+        "w1_s0": "n0",
+        "w1_s1": "n0",
+        "w2_s0": "n0",
+        "w2_s1": "n0",
+        "w3_s0": "n0",
+        "w3_s1": "n0",
+        "w4_s0": "n0",
+        "w4_s1": "n0",
+        "w5_s0": "n0",
+        "w5_s1": "n0",
+        "w6_s0": "n0",
+        "w6_s1": "n0"
+      },
+      "per_node": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 4782969,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.483333,
+        "avg_U": 0.483333
+      },
+      "all_in_one": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 4782969,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.483333,
+        "avg_U": 0.483333
+      },
+      "all_separate": {
+        "assignment": {
+          "0": [
+            0
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            3
+          ],
+          "4": [
+            4
+          ],
+          "5": [
+            5
+          ],
+          "6": [
+            6
+          ],
+          "7": [
+            7
+          ],
+          "8": [
+            8
+          ],
+          "9": [
+            9
+          ],
+          "10": [
+            10
+          ],
+          "11": [
+            11
+          ],
+          "12": [
+            12
+          ],
+          "13": [
+            13
+          ]
+        },
+        "n_agents": 14,
+        "n_profiles": 4782969,
+        "n_equilibria": 29695,
+        "PoA": Infinity,
+        "worst_U": 0.0,
+        "avg_U": 0.000656
+      },
+      "per_workflow": {
+        "assignment": {
+          "0": [
+            0,
+            1
+          ],
+          "1": [
+            2,
+            3
+          ],
+          "2": [
+            4,
+            5
+          ],
+          "3": [
+            6,
+            7
+          ],
+          "4": [
+            8,
+            9
+          ],
+          "5": [
+            10,
+            11
+          ],
+          "6": [
+            12,
+            13
+          ]
+        },
+        "n_agents": 7,
+        "n_profiles": 4782969,
+        "n_equilibria": 5037,
+        "PoA": Infinity,
+        "worst_U": 0.0,
+        "avg_U": 0.038594
+      },
+      "tig_greedy_modularity": {
+        "assignment": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        "n_agents": 1,
+        "n_profiles": 4782969,
+        "n_equilibria": 1,
+        "PoA": 1.0,
+        "worst_U": 0.483333,
+        "avg_U": 0.483333
+      }
+    }
+  ]
+}

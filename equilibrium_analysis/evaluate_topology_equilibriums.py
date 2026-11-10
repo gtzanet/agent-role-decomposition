@@ -36,6 +36,7 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+import numpy as np
 import yaml
 
 # ── Project-root imports (gps_model, partitioning, evaluate_equilibriums) ────
@@ -205,7 +206,50 @@ def _poa(profile_list: list[dict], equilibria: list[dict]) -> float | None:
     return w_opt / w_worst
 
 
-def _metrics_for_assign(model: GPSModel, assign: dict, equilibrium_metric: str = "drop") -> dict:
+def _metrics_vectorised(model: GPSModel, assign: dict, grid: tuple) -> dict:
+    """Same NE semantics and metrics as _enumerate_equilibria with the "drop"
+    metric, computed over the full joint-profile tensor at once.
+
+    grid = model.capacity_grid(sorted task ids). A profile is a NE when no
+    agent's best deviation over its own task axes strictly beats its current
+    utility (mean C_s over its services).
+    """
+    dims, C = grid
+    pos = {sid: k for k, sid in enumerate(model.task_ids)}
+    succ = []
+    for wf in model.workflows.values():
+        c_min = C[:, [pos[s] for s in wf["services"]]].min(axis=1)
+        succ.append(np.minimum(1.0, c_min / wf["lambda"]) if wf["lambda"] > 0 else np.ones(len(c_min)))
+    g_u = np.mean(succ, axis=0).reshape(dims)
+
+    ne = np.ones(dims, dtype=bool)
+    for sids in assign.values():
+        axes = tuple(pos[s] for s in sids)
+        u = C[:, list(axes)].mean(axis=1).reshape(dims)
+        ne &= u >= u.max(axis=axes, keepdims=True)
+
+    eq_u = g_u[ne]
+    metrics: dict = {
+        "assignment":   {aid: sids for aid, sids in assign.items()},
+        "n_agents":     len(assign),
+        "n_profiles":   int(g_u.size),
+        "n_equilibria": int(eq_u.size),
+    }
+    if eq_u.size == 0:
+        metrics.update(PoA=None, worst_U=None, avg_U=None)
+        return metrics
+    w_worst = float(eq_u.min())
+    poa = float("inf") if w_worst <= 0 else float(g_u.max()) / w_worst
+    metrics["PoA"] = round(poa, 6)
+    metrics["worst_U"] = round(w_worst, 6)
+    metrics["avg_U"] = round(float(eq_u.mean()), 6)
+    return metrics
+
+
+def _metrics_for_assign(model: GPSModel, assign: dict, equilibrium_metric: str = "drop",
+                        grid: tuple | None = None) -> dict:
+    if equilibrium_metric == "drop" and grid is not None:
+        return _metrics_vectorised(model, assign, grid)
     profile_list, equilibria = _enumerate_equilibria(model, assign, equilibrium_metric)
     poa = _poa(profile_list, equilibria)
 
@@ -226,10 +270,14 @@ def _metrics_for_assign(model: GPSModel, assign: dict, equilibrium_metric: str =
 
 
 def _get_assign(model: GPSModel, algo: str, gps_cfg: dict, N: int,
-                tig_label: str, tig_algo: str) -> dict:
+                tig_label: str, tig_algo: str, params: dict) -> dict:
     if algo == tig_label:
         W = TaskInteractionGraph.from_dict(gps_cfg).compute_W()
-        return partition_task_ids(model, algorithm=tig_algo, n_agents=N, w=W)
+        return partition_task_ids(
+            model, algorithm=tig_algo, n_agents=N, w=W,
+            resolution=params.get("tig_resolution", 1.0),
+            small_shortcut=params.get("tig_small_shortcut", True),
+        )
     return partition_task_ids(model, algorithm=algo, n_agents=N)
 
 
@@ -266,13 +314,27 @@ def _exp_name(params: dict, topo_path: Path) -> str:
     topo_stem = topo_path.stem
     if topo_stem.startswith("topologies_"):
         topo_stem = topo_stem[len("topologies_"):]
-    return "_".join([
+    parts = [
         topo_stem,
         _lambda_desc(params["lambda_per_wf"]),
         f"eq-{params.get('equilibrium_metric', 'drop')}",
         f"lat{params.get('latency_threshold_pct', 0)}",
         f"adm{int(bool(params.get('drop_on_overload', False)))}",
-    ])
+    ]
+    # Settings added later get a tag only when they differ from their
+    # defaults, so existing result directories keep their names.
+    if params.get("max_m") is not None:
+        parts.append(f"Mmax{params['max_m']}")
+    spaces = {tuple(v) for v in params["action_space"].values()}
+    if spaces != {(1, 2)}:
+        parts.append("A" + "+".join("-".join(map(str, s)) for s in sorted(spaces)))
+    if params.get("tig_cfg", {}).get("interaction", "clip") != "clip":
+        parts.append(f"tig-{params['tig_cfg']['interaction']}")
+    if params.get("tig_resolution", 1.0) != 1.0:
+        parts.append(f"res{params['tig_resolution']:g}")
+    if not params.get("tig_small_shortcut", True):
+        parts.append("noshortcut")
+    return "_".join(parts)
 
 
 def _lambda_values(params: dict, M: int, N: int) -> list[tuple[float, float | None]]:
@@ -329,9 +391,10 @@ def evaluate_topology(M: int, N: int, mapping: dict, idx: int, params: dict) -> 
         if not (a == tig_label and M > params["tig_max_m"])
     ]
     equilibrium_metric = params.get("equilibrium_metric", "drop")
+    grid = model.capacity_grid(model.task_ids) if equilibrium_metric == "drop" else None
     for algo in algos:
-        assign       = _get_assign(model, algo, gps_cfg, N, tig_label, params["tig_algo"])
-        result[algo] = _metrics_for_assign(model, assign, equilibrium_metric)
+        assign       = _get_assign(model, algo, gps_cfg, N, tig_label, params["tig_algo"], params)
+        result[algo] = _metrics_for_assign(model, assign, equilibrium_metric, grid)
     return result
 
 
@@ -360,6 +423,11 @@ def main() -> None:
         help="Parallel worker processes. Default: config max_workers, else cpu_count-1. "
              "Use 1 to run serially. Lower this if you hit memory limits.",
     )
+    parser.add_argument(
+        "--overwrite",
+        action="store_true",
+        help="Allow replacing an existing equilibriums.json for the same configuration.",
+    )
     args = parser.parse_args()
 
     config_path = args.config.resolve()
@@ -372,6 +440,8 @@ def main() -> None:
 
     # ── Create experiment directory ───────────────────────────────────────────
     exp_dir = _SCRIPT_DIR / "results" / _exp_name(params, topo_path)
+    if (exp_dir / "equilibriums.json").exists() and not args.overwrite:
+        sys.exit(f"{exp_dir}/equilibriums.json already exists; pass --overwrite to replace it.")
     exp_dir.mkdir(parents=True, exist_ok=True)
 
     shutil.copy(config_path, exp_dir / "config.yaml")
@@ -394,6 +464,8 @@ def main() -> None:
 
     for key, entry in dataset.items():
         M, N = entry["M"], entry["N"]
+        if params.get("max_m") is not None and M > params["max_m"]:
+            continue
         services_per_wf = entry.get("services_per_wf")
         if services_per_wf is None:
             services_per_wf = params["services_per_wf"]

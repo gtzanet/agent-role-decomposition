@@ -45,32 +45,29 @@ class TaskInteractionGraph:
         task_ids = sorted(model.services.keys())
         n_tasks = len(task_ids)
         M = model.M
+        # "clip": negative (substitute/competing) interactions are set to 0;
+        # "abs": their magnitude is kept, so competing tasks also attract.
+        interaction = self.tig.get("interaction", "clip")
+        if interaction not in ("clip", "abs"):
+            raise ValueError(f"tig.interaction must be 'clip' or 'abs', got {interaction!r}")
 
-        action_spaces = [model.services[s]["A"] for s in task_ids]
-        dims = [len(a) for a in action_spaces]
-
-        def kpi_vec(r: dict) -> np.ndarray:
-            stats = model.compute_service_stats(r)
-            C = stats["C"]
-            out = np.empty(M, dtype=np.float64)
-            for wid, wf in model.workflows.items():
-                c_min = min(C[sid] for sid in wf["services"]) if wf["services"] else 0
-                out[wid] = wf["lambda"] / c_min if c_min > 0 else np.inf
-            return out
-
-        # Full joint-action KPI tensor, shape (d_1, ..., d_n_tasks, M).
-        # Each compute_service_stats call happens exactly once per joint
-        # profile (same enumeration cost as the equilibrium payoff matrix).
+        # Full joint-action KPI tensor, shape (d_1, ..., d_n_tasks, M): the
+        # load ratio lambda_w / C_bottleneck per workflow, NaN when the
+        # bottleneck has no capacity. Built from the vectorised capacity grid
+        # (same values and enumeration order as compute_service_stats).
         # NOTE: must stay float64 -- I[i,j] = v_ij - indiv_i - indiv_j relies
         # on near-exact cancellation to detect "no interaction" (clipped to
         # 0 below). float32 rounding noise breaks that cancellation for
         # independent task pairs, and the max-normalisation step amplifies
         # the resulting spurious residual into a large fake edge weight.
-        kpi = np.empty((*dims, M), dtype=np.float64)
-        flat = kpi.reshape(-1, M)
-        for idx, combo in enumerate(itertools.product(*action_spaces)):
-            flat[idx] = kpi_vec(dict(zip(task_ids, combo)))
-        kpi[np.isinf(kpi)] = np.nan
+        dims, C = model.capacity_grid(task_ids)
+        pos = {sid: k for k, sid in enumerate(task_ids)}
+        flat = np.empty((C.shape[0], M), dtype=np.float64)
+        for wid, wf in model.workflows.items():
+            c_min = C[:, [pos[s] for s in wf["services"]]].min(axis=1)
+            with np.errstate(divide="ignore"):
+                flat[:, wid] = np.where(c_min > 0, wf["lambda"] / c_min, np.nan)
+        kpi = flat.reshape(*dims, M)
 
         def marginal_range(axes: tuple) -> np.ndarray:
             """v(S) for S = task_ids at the given tensor axes, vectorised."""
@@ -94,7 +91,8 @@ class TaskInteractionGraph:
                 I[j, i, :] = I[i, j, :]
 
         # average over KPIs (workflows)
-        raw = np.mean(np.clip(I, 0, None), axis=2)
+        I = np.clip(I, 0, None) if interaction == "clip" else np.abs(I)
+        raw = np.mean(I, axis=2)
 
         mask = ~np.eye(n_tasks, dtype=bool)
         mx = raw[mask].max() if n_tasks > 1 else 0
@@ -115,6 +113,10 @@ class TaskInteractionGraph:
 
         W = F_pull * (1.0 - F_push)
         np.fill_diagonal(W, 0.0)
+        if interaction == "abs":
+            # |I| keeps the float noise of the near-exact cancellation for
+            # independent pairs; drop it so it can't act as a fake edge.
+            W[W < 1e-9] = 0.0
 
         return W
 
