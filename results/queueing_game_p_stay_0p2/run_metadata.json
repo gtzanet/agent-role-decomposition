@@ -27,6 +27,6 @@
     "controlled_trace_details": "controlled_trace_details.csv",
     "passive_window_metrics": "passive_window_metrics.csv",
     "analytics_vs_simulation": "analytics_vs_simulation.csv",
-    "paper_figure": "queueing_game_p_stay_0p2.pdf"
+    "figure": "queueing_game_p_stay_0p2.pdf"
   }
 }

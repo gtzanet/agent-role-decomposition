@@ -1,5 +1,5 @@
 # Allowlist: everything is ignored except the code, configs and results needed to
-# reproduce the paper / thesis Ch. 5 results (see README.md). Add new files below.
+# reproduce the results (see README.md). Add new files below.
 /*
 
 !/.gitignore
@@ -10,8 +10,8 @@
 # Code: GPS model, TIG, partitioning, topology generation, equilibrium evaluation
 !/src/
 
-# Notebooks: failure example (Sec. 4.1; needs the external workflow_simulator repo,
-# see README.md) and main-results plots
+# Notebooks: failure example (needs the external workflow_simulator repo, see
+# README.md) and main-results plots
 !/queueing_game_simulator.ipynb
 !/plot_topology_equilibriums_results.ipynb
 

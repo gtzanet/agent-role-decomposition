@@ -2,7 +2,7 @@
 
 Code and results for partitioning service-orchestration tasks among agents with a
 Task Interaction Graph (TIG), evaluated by the Nash equilibria of the induced
-multi-agent game (paper Sec. 4, thesis Ch. 5).
+multi-agent game.
 
 ## Layout
 
@@ -55,8 +55,8 @@ python src/evaluate_topology_equilibriums.py --config equilibrium_analysis/confi
 
 | Run | Config | Results directory (`equilibrium_analysis/results/`) |
 |:--|:--|:--|
-| Multi-node, binary actions (paper / thesis) | `config_multinode_binary.yaml` | `M1-5_N1-5_S2_cap20_seed42_capfrac0.4-0.8-1.2_eq-drop_lat1500_adm1` |
-| Single node, binary actions (paper / thesis) | `config.yaml` | `M1-8_N1-1_S2_cap20_seed42_capfrac0.4-0.8-1.2_eq-drop_lat1500_adm1` |
+| Multi-node, binary actions | `config_multinode_binary.yaml` | `M1-5_N1-5_S2_cap20_seed42_capfrac0.4-0.8-1.2_eq-drop_lat1500_adm1` |
+| Single node, binary actions | `config.yaml` | `M1-8_N1-1_S2_cap20_seed42_capfrac0.4-0.8-1.2_eq-drop_lat1500_adm1` |
 | Multi-node, ternary actions, fixed TIG | `config_multinode_ternary.yaml` | `..._adm1_A1-2-3_tig-abs_noshortcut` |
 | Single node, ternary actions, fixed TIG | `config_singlenode_ternary.yaml` | `..._adm1_Mmax7_A1-2-3_tig-abs_res0.25_noshortcut` |
 

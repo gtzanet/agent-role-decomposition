@@ -142,7 +142,7 @@ causal_graph:
 
 5. **Statistical comparison**: Baseline vs. multi-agent architectures
 
-**Output**: Plots, summary tables, comparison matrices for research publication
+**Output**: Plots, summary tables, comparison matrices
 
 ---
 
@@ -207,13 +207,3 @@ experiments/
 | `bins` | run_workflow_experiment.py | Discretization granularity for Bayesian nets (default: 5) |
 | `n_agents` | run_workflow_experiment.py | Number of agent partitions to create |
 | `n_samples` | run_workflow_experiment.py | Number of simulation samples to collect |
-
----
-
-## Research Context
-
-This system is part of **thesis research** on decentralized multi-agent task distribution. The hypothesis: using causal analysis to inform agent partition assignment yields scheduling decisions with lower SLA violations and better resource utilization than baseline (centralized or random) approaches.
-
-**Files**:
-- `66e55b6e7d6816b1b1f32663/thesis-master/`: Full thesis document
-- `old/`: Archived experiments and earlier implementations
