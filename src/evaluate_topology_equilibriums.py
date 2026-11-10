@@ -10,8 +10,8 @@ Every topology is evaluated once per resulting lambda value (cross product),
 and each result entry records which lambda it was evaluated under.
 
 Usage:
-    python3 equilibrium_analysis/evaluate_topology_equilibriums.py --topologies equilibrium_analysis/topologies/topologies_M1-5_N1-5_cap100_seed42.json
-    python3 equilibrium_analysis/evaluate_topology_equilibriums.py --topologies <path> --config <path>
+    python3 src/evaluate_topology_equilibriums.py --topologies equilibrium_analysis/topologies/topologies_M1-5_N1-5_S2_cap20_seed42.json
+    python3 src/evaluate_topology_equilibriums.py --topologies <path> --config <path>
 
 Output: equilibrium_analysis/results/<config-name>/
     equilibriums.json  — per-topology, per-lambda, per-algo NE metrics
@@ -39,11 +39,11 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-# ── Project-root imports (gps_model, partitioning, evaluate_equilibriums) ────
-_SCRIPT_DIR   = Path(__file__).resolve().parent
-_PROJECT_ROOT = _SCRIPT_DIR.parent
-if str(_PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(_PROJECT_ROOT))
+# ── Sibling imports (gps_model, partitioning, evaluate_equilibriums) ─────────
+_SRC_DIR  = Path(__file__).resolve().parent
+_DATA_DIR = _SRC_DIR.parent / "equilibrium_analysis"   # configs, topologies, results
+if str(_SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(_SRC_DIR))
 
 from gps_model import GPSModel
 from partitioning import partition_task_ids
@@ -407,7 +407,7 @@ def main() -> None:
     parser.add_argument(
         "--config",
         type=Path,
-        default=_SCRIPT_DIR / "config.yaml",
+        default=_DATA_DIR / "config.yaml",
         help="Path to YAML config (default: equilibrium_analysis/config.yaml)",
     )
     parser.add_argument(
@@ -439,7 +439,7 @@ def main() -> None:
         dataset = json.load(f)
 
     # ── Create experiment directory ───────────────────────────────────────────
-    exp_dir = _SCRIPT_DIR / "results" / _exp_name(params, topo_path)
+    exp_dir = _DATA_DIR / "results" / _exp_name(params, topo_path)
     if (exp_dir / "equilibriums.json").exists() and not args.overwrite:
         sys.exit(f"{exp_dir}/equilibriums.json already exists; pass --overwrite to replace it.")
     exp_dir.mkdir(parents=True, exist_ok=True)

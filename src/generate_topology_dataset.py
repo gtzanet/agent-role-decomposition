@@ -7,9 +7,9 @@ When N^(2M) > max_topologies, a random sample is drawn instead of enumerating
 all mappings so that the dataset stays tractable for downstream evaluation.
 
 Usage:
-    python3 equilibrium_analysis/generate_topology_dataset.py
-    python3 equilibrium_analysis/generate_topology_dataset.py --m 1 5 --n 1 3
-    python3 equilibrium_analysis/generate_topology_dataset.py --m 1 5 --n 1 5 --max-topologies 200 --seed 7
+    python3 src/generate_topology_dataset.py
+    python3 src/generate_topology_dataset.py --m 1 5 --n 1 3
+    python3 src/generate_topology_dataset.py --m 1 5 --n 1 5 --max-topologies 200 --seed 7
 
 Output: equilibrium_analysis/topologies/topologies_M<m_min>-<m_max>_N<n_min>-<n_max>_cap<max_topologies>_seed<seed>.json
 """
@@ -22,7 +22,7 @@ import json
 import random
 from pathlib import Path
 
-_SCRIPT_DIR = Path(__file__).resolve().parent
+_DATA_DIR = Path(__file__).resolve().parent.parent / "equilibrium_analysis"
 
 
 def generate_mappings(M: int, N: int, max_topologies: int, seed: int, services_per_wf: int = 2) -> dict:
@@ -108,7 +108,7 @@ def main() -> None:
             print(f"{key}: {data['num_mappings']:>4} mappings  "
                   f"services={data['services']}  nodes={data['nodes']}  {tag}")
 
-    out_dir = _SCRIPT_DIR / "topologies"
+    out_dir = _DATA_DIR / "topologies"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     fname = (f"topologies"
