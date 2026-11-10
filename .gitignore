@@ -6,8 +6,6 @@
 !/README.md
 !/AGENTS.md
 !/requirements.txt
-!/.claude/
-/.claude/settings.local.json
 
 # Analytical (GPS) model, partitioning and TIG
 !/gps_model.py
@@ -46,3 +44,5 @@
 __pycache__/
 .ipynb_checkpoints/
 .DS_Store
+
+.claude/
