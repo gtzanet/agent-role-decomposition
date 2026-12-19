@@ -1,0 +1,16 @@
+name: paper
+seeds: [0]
+
+# graph -> actions per task -> numbers of workflows (two tasks each)
+steps:
+  tig_exact: {2: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], 3: [1, 2, 3, 4, 5, 6, 7]}
+  tig_sampled: {3: [1, 2, 3, 4, 5, 6, 7, 12, 24, 48, 96, 192]}
+  coalitional: {3: [1, 2, 3, 4, 5, 6]}
+repeats: 3                       # median; one run above 100 tasks
+
+load: 0.8
+node_frequency: 1400000
+replica_overhead: 150000
+task_load: 7000
+sampled_backgrounds: 16
+link_orderings: 50

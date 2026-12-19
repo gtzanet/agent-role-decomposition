@@ -1,13 +1,13 @@
-# Python 3.12. Exact versions that reproduce the stored results byte-for-byte:
-# the binary-action TIG partitions are sensitive to numpy floating-point details,
-# and other numpy versions change a few greedy-modularity merges.
+# Python 3.12. The exact versions reproduce the stored results byte for byte.
 numpy==1.26.4
-pandas==3.0.1
-matplotlib==3.8.2
 networkx==3.2.1
-scikit-learn==1.8.0
 PyYAML==6.0.3
 # notebooks
+pandas==3.0.1
+matplotlib==3.8.2
 ipykernel==7.2.0
 ipython==9.11.0
-nbconvert
+nbconvert==7.18.0
+jinja2==3.1.6
+# failure example (used by workflow_simulator)
+six==1.17.0

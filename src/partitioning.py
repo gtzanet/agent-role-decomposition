@@ -1,110 +1,83 @@
-"""Reusable partitioning helpers for analytical GPS configs.
+"""Partitions of the tasks among agents. A partition is a list of task lists, one per agent."""
 
-This module is intentionally importable from scripts and evaluators so the
-partitioning logic can be accessed independently of the CLI entry point in
-partition_tig.py.
-"""
-
-from __future__ import annotations
-
-from collections import defaultdict
-from typing import Dict, List, Optional
+import math
 
 import networkx as nx
 import numpy as np
-from networkx.algorithms.community import greedy_modularity_communities, kernighan_lin_bisection
-from sklearn.cluster import SpectralClustering
-
-from gps_model import GPSModel
-
-TIG_ALGOS = ["greedy_modularity", "spectral", "kernighan_lin"]
-TOPO_ALGOS = ["all_in_one", "all_separate", "per_node", "per_workflow"]
-ALL_ALGOS = TIG_ALGOS + TOPO_ALGOS
+from networkx.algorithms.community import greedy_modularity_communities
 
 
-def _sort_communities(communities: List[List[int]]) -> List[List[int]]:
-    return [sorted(community) for community in sorted(communities, key=lambda community: min(community))]
+def all_in_one(model):
+    return [list(range(model.n))]
 
 
-def partition_task_ids(
-    model: GPSModel,
-    algorithm: str,
-    n_agents: int,
-    w: Optional[np.ndarray] = None,
-    seed: Optional[int] = None,
-    resolution: float = 1.0,
-    small_shortcut: bool = True,
-) -> Dict[int, List[int]]:
-    """Partition model task IDs into agent groups.
+def all_separate(model):
+    return [[s] for s in range(model.n)]
 
-    For TIG algorithms (greedy_modularity, spectral, kernighan_lin), a weight
-    matrix ``w`` is required. Topology baselines use the model structure alone.
 
-    resolution: modularity resolution gamma for greedy_modularity; values
-      below 1 favour larger communities.
-    small_shortcut: when True, TIG algorithms return one agent per task
-      whenever n_tasks <= n_agents. greedy_modularity does not use n_agents,
-      so pass False to always partition on ``w``.
+def per_workflow(model):
+    return _group_by(model.workflow)
+
+
+def per_node(model):
+    return _group_by(model.nodes)
+
+
+def _group_by(labels):
+    return ordered([np.flatnonzero(labels == x).tolist() for x in np.unique(labels)])
+
+
+def ordered(groups):
+    """Canonical form: sorted tasks, agents sorted by their first task."""
+    return sorted(sorted(int(s) for s in g) for g in groups)
+
+
+def action_space(model, partition):
+    """Joint action space of the largest agent."""
+    return max(math.prod(model.sizes[s] for s in agent) for agent in partition)
+
+
+def greedy_modularity(W, sizes=None, c_max=math.inf):
+    """Greedy modularity maximization (Clauset-Newman-Moore) on the weighted graph W.
+
+    With a budget c_max, merges that would give an agent a joint action space above c_max are
+    skipped; sizes are the action-set sizes of the tasks (Section 4.4).
     """
+    if W.sum() == 0:
+        return [[i] for i in range(len(W))]
+    if c_max == math.inf:
+        return ordered(greedy_modularity_communities(nx.from_numpy_array(W), weight="weight"))
 
-    task_ids = list(model.task_ids)
-    n_tasks = len(task_ids)
-    if n_tasks == 0:
-        raise ValueError("Model has no tasks to partition.")
+    groups = {i: [i] for i in range(len(W))}
+    space = dict(enumerate(sizes))
+    degree = dict(enumerate(W.sum(axis=1)))
+    m = W.sum() / 2
+    while True:
+        best = None
+        for a in groups:
+            for b in groups:
+                if a >= b or space[a] * space[b] > c_max:
+                    continue
+                w = W[np.ix_(groups[a], groups[b])].sum()
+                if w > 0:
+                    gain = round(w / m - degree[a] * degree[b] / (2 * m * m), 12)
+                    if best is None or gain > best[0]:
+                        best = gain, a, b
+        if best is None or best[0] < 0:
+            return ordered(groups.values())
+        _, a, b = best
+        groups[a] = sorted(groups[a] + groups.pop(b))
+        space[a] *= space.pop(b)
+        degree[a] += degree.pop(b)
 
-    if algorithm == "all_in_one":
-        return {0: task_ids}
 
-    if algorithm == "all_separate":
-        return {index: [task_id] for index, task_id in enumerate(task_ids)}
-
-    if algorithm == "per_node":
-        groups: Dict[int, List[int]] = defaultdict(list)
-        for task_id in task_ids:
-            groups[int(model.services[task_id]["node"])].append(task_id)
-        return {index: sorted(group) for index, group in enumerate(sorted(groups.values(), key=min))}
-
-    if algorithm == "per_workflow":
-        groups = defaultdict(list)
-        for task_id in task_ids:
-            groups[int(model.services[task_id]["workflow"])].append(task_id)
-        return {index: sorted(group) for index, group in enumerate(sorted(groups.values(), key=min))}
-
-    if small_shortcut and n_tasks <= n_agents:
-        return {index: [task_id] for index, task_id in enumerate(task_ids)}
-
-    if w is None:
-        raise ValueError(f"Algorithm '{algorithm}' requires a weight matrix.")
-
-    w = np.asarray(w, dtype=float)
-    if w.shape != (n_tasks, n_tasks):
-        raise ValueError(f"Weight matrix shape {w.shape} does not match task count {n_tasks}.")
-
-    if algorithm == "greedy_modularity":
-        if w.sum() == 0:
-            return {index: [task_id] for index, task_id in enumerate(task_ids)}
-        graph = nx.from_numpy_array(w)
-        communities = list(greedy_modularity_communities(graph, weight="weight", resolution=resolution))
-        return {index: [task_ids[i] for i in community] for index, community in enumerate(_sort_communities([list(c) for c in communities]))}
-
-    if algorithm == "spectral":
-        clustering = SpectralClustering(
-            n_clusters=n_agents,
-            affinity="precomputed",
-            assign_labels="kmeans",
-            random_state=seed if seed is not None else 0,
-        )
-        labels = clustering.fit_predict(w)
-        communities = [[index for index, label in enumerate(labels) if label == cluster] for cluster in range(n_agents)]
-        communities = [community for community in communities if community]
-        communities = _sort_communities(communities)
-        return {index: [task_ids[i] for i in community] for index, community in enumerate(communities)}
-
-    if algorithm == "kernighan_lin":
-        if n_agents != 2:
-            raise ValueError("kernighan_lin requires n_agents = 2")
-        graph = nx.from_numpy_array(w)
-        left, right = kernighan_lin_bisection(graph, weight="weight", seed=seed)
-        return {0: [task_ids[i] for i in sorted(left)], 1: [task_ids[i] for i in sorted(right)]}
-
-    raise ValueError(f"Unknown algorithm: {algorithm}")
+def set_partitions(items):
+    """Every partition of a list of tasks."""
+    if not items:
+        yield []
+        return
+    first, rest = items[0], items[1:]
+    for p in set_partitions(rest):
+        for i in range(len(p)):
+            yield p[:i] + [[first] + p[i]] + p[i + 1:]
+        yield [[first]] + p

@@ -1,43 +1,20 @@
-# Allowlist: everything is ignored except the code, configs and results needed to
-# reproduce the results (see README.md). Add new files below.
+# Allowlist: everything in the root is ignored except the entries below.
+# Results and figures are generated (see REPRODUCE.md).
 /*
 
 !/.gitignore
 !/README.md
-!/AGENTS.md
+!/REPRODUCE.md
+!/LICENSE
+!/CITATION.cff
 !/requirements.txt
-
-# Code: GPS model, TIG, partitioning, topology generation, equilibrium evaluation
+!/run_comparison.py
+!/run_budget.py
+!/run_runtime.py
+!/run_failure_example.py
 !/src/
-
-# Notebooks: failure example (needs the external workflow_simulator repo, see
-# README.md) and main-results plots
-!/queueing_game_simulator.ipynb
-!/plot_topology_equilibriums_results.ipynb
-
-# Failure-example runs
-!/results/
-/results/*
-!/results/queueing_game_p_stay_0p2/
-!/results/queueing_game_p_stay_1p0/
-
-# Main results: configs, topology datasets and equilibrium-evaluation runs
-!/equilibrium_analysis/
-/equilibrium_analysis/*
-!/equilibrium_analysis/config.yaml
-!/equilibrium_analysis/config_multinode_binary.yaml
-!/equilibrium_analysis/config_multinode_ternary.yaml
-!/equilibrium_analysis/config_singlenode_ternary.yaml
-!/equilibrium_analysis/topologies/
-/equilibrium_analysis/topologies/*
-!/equilibrium_analysis/topologies/topologies_M1-5_N1-5_S2_cap20_seed42.json
-!/equilibrium_analysis/topologies/topologies_M1-8_N1-1_S2_cap20_seed42.json
-!/equilibrium_analysis/results/
-/equilibrium_analysis/results/*
-!/equilibrium_analysis/results/M1-5_N1-5_S2_cap20_seed42_capfrac0.4-0.8-1.2_eq-drop_lat1500_adm1/
-!/equilibrium_analysis/results/M1-8_N1-1_S2_cap20_seed42_capfrac0.4-0.8-1.2_eq-drop_lat1500_adm1/
-!/equilibrium_analysis/results/M1-5_N1-5_S2_cap20_seed42_capfrac0.4-0.8-1.2_eq-drop_lat1500_adm1_A1-2-3_tig-abs_noshortcut/
-!/equilibrium_analysis/results/M1-8_N1-1_S2_cap20_seed42_capfrac0.4-0.8-1.2_eq-drop_lat1500_adm1_Mmax7_A1-2-3_tig-abs_res0.25_noshortcut/
+!/configs/
+!/notebooks/
 
 # Never tracked, anywhere
 __pycache__/

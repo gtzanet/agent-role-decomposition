@@ -1,0 +1,15 @@
+name: uniform-own-workflow
+seeds: [42, 1, 2, 3, 4]
+
+objective: own_workflow
+actions: 3                     # replicas 1..k per service
+loads: [0.4, 0.8, 1.2]           # offered load / total capacity
+topologies: {workflows: 5, nodes: 5, per_pair: 20}
+
+node_frequency: 1400000          # f_n (op/s)
+replica_overhead: 150000         # delta (op/s)
+task_load: 7000                  # L (op)
+
+link_orderings: 50               # coalitional baseline
+budgets: [9, 27, 81, 243, 729, .inf]   # C_max
+oracle_max_workflows: 3

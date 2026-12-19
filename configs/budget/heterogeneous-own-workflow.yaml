@@ -1,0 +1,15 @@
+name: heterogeneous-own-workflow
+seeds: [42, 1, 2, 3, 4]
+
+objective: own_workflow
+actions: [2, 3, 4]             # replicas 1..k per service, k drawn from this list
+loads: [0.4, 0.8, 1.2]           # offered load / total capacity
+topologies: {workflows: 5, nodes: 5, per_pair: 20}
+
+node_frequency: 1400000          # f_n (op/s)
+replica_overhead: 150000         # delta (op/s)
+task_load: 7000                  # L (op)
+
+link_orderings: 50               # coalitional baseline
+budgets: [8, 16, 32, 64, 256, 1024, .inf]   # C_max
+oracle_max_workflows: 3

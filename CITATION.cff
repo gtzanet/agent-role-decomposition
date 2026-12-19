@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use this code, please cite the paper and this repository.
+title: Interaction-Aware Agent Role Decomposition for Decentralized Service Orchestration
+type: software
+license: MIT
+repository-code: https://github.com/gtzanet/agent-role-decomposition
+authors:
+  - {given-names: Ioannis, family-names: Tzanettis, orcid: "https://orcid.org/0000-0001-8714-3909"}
+  - {given-names: Anastasios, family-names: Zafeiropoulos, orcid: "https://orcid.org/0000-0003-0078-8697"}
+  - {given-names: Symeon, family-names: Papavassiliou, orcid: "https://orcid.org/0000-0002-9459-318X"}

@@ -1,0 +1,12 @@
+name: reactive
+seeds: [42]
+
+p_stay: 0.2                      # probability that an agent keeps its replicas
+arrival_rates: [440.0, 440.0]    # one service each (requests/s)
+max_replicas: 5
+decision_interval: 0.2           # s
+events: 50000
+
+node_frequency: 1400000
+replica_overhead: 28000
+task_load: 1400
