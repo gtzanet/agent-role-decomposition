@@ -1,7 +1,8 @@
 # Interaction-Aware Agent Role Decomposition
 
 Code and experiment configurations of the paper *Interaction-Aware Agent Role Decomposition for
-Decentralized Service Orchestration* (I. Tzanettis, A. Zafeiropoulos, S. Papavassiliou, Applied Sciences).
+Decentralized Service Orchestration* (I. Tzanettis, A. Zafeiropoulos, S. Papavassiliou; manuscript
+under review).
 
 Service-orchestration tasks (how many replicas each service runs) are divided among agents with a
 **Task Interaction Graph (TIG)**, which measures how strongly the tasks interfere. Each division is

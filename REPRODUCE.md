@@ -73,7 +73,7 @@ saved with the output of our runs, for comparison.
 - **Timings** depend on the machine. The coalitional baseline is also faster here than in the paper
   (about 1 s instead of 24 s for 12 tasks), because this version reuses each agent's best responses
   across groupings. Its partitions are the same.
-- **Figure 4:** the runs here are fully seeded, unlike the one printed in the paper, so the curves
+- **Figure 4:** the runs here are fully seeded, unlike the one in the manuscript, so the curves
   differ in detail. The behaviour is the same: latency grows without bound when the agents react, and
   stays low when the replicas are fixed.
 
