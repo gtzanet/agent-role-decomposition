@@ -2,12 +2,11 @@
 numpy==1.26.4
 networkx==3.2.1
 PyYAML==6.0.3
+# notebooks and workflow_simulator
+matplotlib==3.8.2
 # notebooks
 pandas==3.0.1
-matplotlib==3.8.2
 ipykernel==7.2.0
 ipython==9.11.0
 nbconvert==7.18.0
 jinja2==3.1.6
-# failure example (used by workflow_simulator)
-six==1.17.0

@@ -185,10 +185,7 @@ class RuntimeExperiment(Experiment):
 
 
 class FailureExample(Experiment):
-    """Two independent agents on one shared node, in the discrete-event simulator.
-
-    Needs github.com/gtzanet/workflow_simulator (commit f040a16) cloned into the repository root.
-    """
+    """Two independent agents on one shared node, in the discrete-event simulator (workflow_simulator/)."""
 
     kind = "failure_example"
     parallel = False

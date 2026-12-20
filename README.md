@@ -44,6 +44,7 @@ print(game.evaluate(all_separate(model))["worst"])  # 0.714286
 | `RoleDecomposition/partitioning.py` | Greedy modularity, with or without a budget, and simple partitions |
 | `RoleDecomposition/game.py` | Nash equilibria, Price of Anarchy and the best possible partition |
 | `RoleDecomposition/dmpc.py`, `RoleDecomposition/coalitional.py` | Other decomposition methods, for comparison |
+| `workflow_simulator/` | Discrete-event simulator, for running agents on a deployment (fixed copy) |
 | `paper/` | Experiments of the paper that introduces the method (manuscript under review) |
 
 To reproduce the experiments, follow [paper/REPRODUCE.md](paper/REPRODUCE.md).

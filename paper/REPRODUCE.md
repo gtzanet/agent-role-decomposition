@@ -30,12 +30,7 @@ pip install -r requirements.txt
 Keep the pinned versions. Another numpy version can resolve ties between equally good partitions
 differently and change a few results slightly.
 
-Only the failure example (Figure 4) needs the discrete-event simulator, cloned into the repository root:
-
-```bash
-git clone https://github.com/gtzanet/workflow_simulator.git
-git -C workflow_simulator checkout f040a16
-```
+The failure example (Figure 4) runs in the discrete-event simulator, included in `workflow_simulator/`.
 
 ## 2. Run the experiments
 
