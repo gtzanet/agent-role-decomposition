@@ -47,7 +47,8 @@ print(game.evaluate(all_separate(model))["worst"])  # 0.714286
 | `workflow_simulator/` | Discrete-event simulator, for running agents on a deployment (fixed copy) |
 | `paper/` | Experiments of the paper that introduces the method (manuscript under review) |
 
-To reproduce the experiments, follow [paper/REPRODUCE.md](paper/REPRODUCE.md).
+To reproduce the experiments, follow [paper/REPRODUCE.md](paper/REPRODUCE.md). The results are archived
+with version 1.0.0 of the code on Zenodo: [10.5281/zenodo.25448172](https://doi.org/10.5281/zenodo.25448172).
 
 ## License
 

@@ -4,8 +4,10 @@ This folder holds everything specific to the paper *Interaction-Aware Agent Role
 Decentralized Service Orchestration* (I. Tzanettis, A. Zafeiropoulos, S. Papavassiliou; manuscript
 under review). The method itself is in `RoleDecomposition/`.
 
-The results are not stored in this repository. They are generated from the config files and seeds in
-`configs/`, in under an hour on a laptop with eight cores.
+The results are generated from the config files and seeds in `configs/`, in under an hour on a laptop
+with eight cores. Our results are archived on Zenodo
+([10.5281/zenodo.25448172](https://doi.org/10.5281/zenodo.25448172)): to skip step 2, extract
+`results.zip` in the root of the repository.
 
 | Path | Content |
 |:--|:--|
