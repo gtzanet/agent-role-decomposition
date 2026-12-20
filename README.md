@@ -1,50 +1,52 @@
 # Interaction-Aware Agent Role Decomposition
 
-Code and experiment configurations of the paper *Interaction-Aware Agent Role Decomposition for
-Decentralized Service Orchestration* (I. Tzanettis, A. Zafeiropoulos, S. Papavassiliou; manuscript
-under review).
+Decides which agent controls which services in a distributed deployment.
 
 Service-orchestration tasks (how many replicas each service runs) are divided among agents with a
-**Task Interaction Graph (TIG)**, which measures how strongly the tasks interfere. Each division is
-evaluated by the pure Nash equilibria of the game that its agents play.
+**Task Interaction Graph (TIG)**, which measures how strongly the tasks interfere. Tasks that interact
+strongly go to the same agent, optionally under a limit on each agent's action space. Any division can
+be evaluated by the pure Nash equilibria of the game that its agents play.
+
+## Example
+
+```bash
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+```python
+from RoleDecomposition.game import NashGame
+from RoleDecomposition.gps_model import GPSModel
+from RoleDecomposition.partitioning import all_separate, greedy_modularity
+from RoleDecomposition.tig import TaskInteractionGraph
+
+# Two workflows of two services each; services 0 and 2 run on node 0, services 1 and 3 on node 1.
+model = GPSModel(nodes=[0, 1, 0, 1], actions=[[1, 2, 3]] * 4, lam=80,
+                 f=1_400_000, delta=150_000, L=7_000)
+
+W = TaskInteractionGraph(model).exact()  # or .sampled(K=16) for many tasks
+agents = greedy_modularity(W)            # with a budget: greedy_modularity(W, model.sizes, c_max=9)
+print(agents)                            # [[0, 2], [1, 3]]
+
+game = NashGame(model, objective="capacity")
+print(game.evaluate(agents)["worst"])               # 0.982143
+print(game.evaluate(all_separate(model))["worst"])  # 0.714286
+```
+
+`worst` is the mean success rate of the workflows in the worst equilibrium.
 
 ## Layout
 
 | Path | Content |
 |:--|:--|
-| `src/gps_model.py` | GPS queueing model: service capacities and workflow KPIs |
-| `src/tig.py` | Task Interaction Graph, exact and sampled |
-| `src/partitioning.py` | Greedy modularity, with or without a per-agent budget, and the simple baselines |
-| `src/dmpc.py`, `src/coalitional.py` | Baselines from the literature |
-| `src/game.py` | Nash equilibria, Price of Anarchy and the oracle |
-| `src/topologies.py` | Sampling of service placements and action sets |
-| `src/experiments.py` | One class per experiment |
-| `src/analysis.py` | Helpers shared by the notebooks |
-| `configs/<experiment>/` | One file per configuration; each lists its seeds |
-| `run_<experiment>.py` | Runs an experiment |
-| `notebooks/<experiment>.ipynb` | Generates the figures and tables of the paper |
+| `RoleDecomposition/gps_model.py` | Queueing model: service capacities and workflow KPIs |
+| `RoleDecomposition/tig.py` | Task Interaction Graph, exact and sampled |
+| `RoleDecomposition/partitioning.py` | Greedy modularity, with or without a budget, and simple partitions |
+| `RoleDecomposition/game.py` | Nash equilibria, Price of Anarchy and the best possible partition |
+| `RoleDecomposition/dmpc.py`, `RoleDecomposition/coalitional.py` | Other decomposition methods, for comparison |
+| `paper/` | Experiments of the paper that introduces the method (manuscript under review) |
 
-## Use
-
-```bash
-python3.12 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-python run_comparison.py --config configs/comparison/uniform-capacity.yaml --seed 42
-```
-
-This runs one instance, in about a minute on eight cores, and writes it to
-`results/comparison_uniform-capacity_seed42/`. From Python, an instance is an object:
-
-```python
-from src.experiments import ComparisonExperiment
-
-exp = ComparisonExperiment.from_file("configs/comparison/uniform-capacity.yaml", seed=42)
-exp.run()
-records = exp.load()      # one record per topology and load level
-```
-
-The results are not stored here. To reproduce every figure and table of the paper, follow
-[REPRODUCE.md](REPRODUCE.md).
+To reproduce the experiments, follow [paper/REPRODUCE.md](paper/REPRODUCE.md).
 
 ## License
 

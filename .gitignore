@@ -1,20 +1,17 @@
 # Allowlist: everything in the root is ignored except the entries below.
-# Results and figures are generated (see REPRODUCE.md).
 /*
 
 !/.gitignore
 !/README.md
-!/REPRODUCE.md
 !/LICENSE
 !/CITATION.cff
 !/requirements.txt
-!/run_comparison.py
-!/run_budget.py
-!/run_runtime.py
-!/run_failure_example.py
-!/src/
-!/configs/
-!/notebooks/
+!/RoleDecomposition/
+!/paper/
+
+# Generated (see paper/REPRODUCE.md)
+/paper/results/
+/paper/figures/
 
 # Never tracked, anywhere
 __pycache__/

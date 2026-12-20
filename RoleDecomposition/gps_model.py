@@ -1,4 +1,4 @@
-"""Analytical GPS queueing model of a service deployment (Section 3.1)."""
+"""Analytical queueing model of a service deployment, with Generalized Processor Sharing (GPS)."""
 
 import numpy as np
 
@@ -30,7 +30,10 @@ class GPSModel:
         return np.stack([a[i] for a, i in zip(self.actions, index)], axis=1)
 
     def capacity(self, r):
-        """Service capacities C_s (Eq. 1) for replica profiles r, one profile per row."""
+        """Service capacities for replica profiles r, one profile per row.
+
+        C_s = r_s (f - delta R) / (L R), where R is the total number of replicas on the node.
+        """
         C = np.zeros(r.shape)
         for node in np.unique(self.nodes):
             on_node = self.nodes == node

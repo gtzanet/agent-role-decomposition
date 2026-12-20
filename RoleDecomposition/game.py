@@ -1,4 +1,4 @@
-"""The game that a partition induces among its agents, and its pure Nash equilibria (Section 4.5)."""
+"""The game that a partition induces among its agents, and its pure Nash equilibria."""
 
 import math
 
@@ -12,7 +12,7 @@ OBJECTIVES = ("capacity", "own_workflow", "common_interest")
 class NashGame:
     """Evaluates partitions of one deployment by enumerating every joint replica choice.
 
-    objective: the utility each agent maximizes (Eq. 6)
+    objective: the utility each agent maximizes
       capacity         mean capacity of its services
       own_workflow     mean success rate of the workflows it has a service in
       common_interest  the global utility J, the mean success rate of all workflows

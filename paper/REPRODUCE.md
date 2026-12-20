@@ -1,7 +1,20 @@
 # Reproducing the results of the paper
 
+This folder holds everything specific to the paper *Interaction-Aware Agent Role Decomposition for
+Decentralized Service Orchestration* (I. Tzanettis, A. Zafeiropoulos, S. Papavassiliou; manuscript
+under review). The method itself is in `RoleDecomposition/`.
+
 The results are not stored in this repository. They are generated from the config files and seeds in
 `configs/`, in under an hour on a laptop with eight cores.
+
+| Path | Content |
+|:--|:--|
+| `configs/<experiment>/` | One file per configuration; each lists its seeds |
+| `run_<experiment>.py` | Runs an experiment |
+| `notebooks/<experiment>.ipynb` | Generates the figures and tables |
+| `experiments.py` | One class per experiment |
+| `topologies.py` | Sampling of service placements and action sets |
+| `analysis.py` | Helpers shared by the notebooks |
 
 ## 1. Set up
 
@@ -17,7 +30,7 @@ pip install -r requirements.txt
 Keep the pinned versions. Another numpy version can resolve ties between equally good partitions
 differently and change a few results slightly.
 
-Only the failure example (Figure 4) needs the discrete-event simulator, cloned into this folder:
+Only the failure example (Figure 4) needs the discrete-event simulator, cloned into the repository root:
 
 ```bash
 git clone https://github.com/gtzanet/workflow_simulator.git
@@ -26,7 +39,8 @@ git -C workflow_simulator checkout f040a16
 
 ## 2. Run the experiments
 
-Run from the repository root. Each command runs every config of the experiment with all its seeds.
+All commands and paths from here on are relative to this folder (`cd paper`). Each command runs every
+config of the experiment with all its seeds.
 
 | Command | Instances | Time |
 |:--|:--|:--|
@@ -46,6 +60,16 @@ To run a single instance:
 
 ```bash
 python run_comparison.py --config configs/comparison/uniform-capacity.yaml --seed 42
+```
+
+From Python, an instance is an object:
+
+```python
+from experiments import ComparisonExperiment
+
+exp = ComparisonExperiment.from_file("configs/comparison/uniform-capacity.yaml", seed=42)
+exp.run()
+records = exp.load()      # one record per topology and load level
 ```
 
 ## 3. Generate the figures and tables

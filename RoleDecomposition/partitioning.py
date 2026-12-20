@@ -41,7 +41,7 @@ def greedy_modularity(W, sizes=None, c_max=math.inf):
     """Greedy modularity maximization (Clauset-Newman-Moore) on the weighted graph W.
 
     With a budget c_max, merges that would give an agent a joint action space above c_max are
-    skipped; sizes are the action-set sizes of the tasks (Section 4.4).
+    skipped; sizes are the action-set sizes of the tasks.
     """
     if W.sum() == 0:
         return [[i] for i in range(len(W))]

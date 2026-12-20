@@ -1,4 +1,4 @@
-"""Experiments of the paper. One object is one instance: a config file and a seed.
+"""Experiments. One object is one instance: a config file and a seed.
 
     exp = ComparisonExperiment.from_file("configs/comparison/uniform-capacity.yaml", seed=42)
     exp.run()     # evaluates every case and writes results/<expid>/
@@ -18,16 +18,18 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-from . import partitioning
-from .coalitional import CoalitionalGame
-from .dmpc import DMPC
-from .game import NashGame
-from .gps_model import GPSModel
-from .partitioning import greedy_modularity
-from .tig import TaskInteractionGraph
-from .topologies import CHAIN, action_sets, sample_topologies
+PAPER = Path(__file__).resolve().parent
+ROOT = PAPER.parent
+sys.path.insert(0, str(ROOT))  # makes RoleDecomposition importable without installing it
 
-ROOT = Path(__file__).resolve().parent.parent
+from RoleDecomposition import partitioning
+from RoleDecomposition.coalitional import CoalitionalGame
+from RoleDecomposition.dmpc import DMPC
+from RoleDecomposition.game import NashGame
+from RoleDecomposition.gps_model import GPSModel
+from RoleDecomposition.partitioning import greedy_modularity
+from RoleDecomposition.tig import TaskInteractionGraph
+from topologies import CHAIN, action_sets, sample_topologies
 
 
 class Experiment:
@@ -36,7 +38,7 @@ class Experiment:
     kind = None      # experiment name: folder in configs/ and prefix of the expid
     parallel = True  # evaluate cases in parallel processes
 
-    def __init__(self, config, seed, results=ROOT / "results"):
+    def __init__(self, config, seed, results=PAPER / "results"):
         self.config, self.seed = config, seed
         self.expid = f"{self.kind}_{config['name']}_seed{seed}"
         self.path = Path(results) / self.expid
@@ -47,8 +49,8 @@ class Experiment:
 
     @classmethod
     def all(cls):
-        """Every instance reported in the paper: all configs of the experiment, all their seeds."""
-        configs = [yaml.safe_load(p.read_text()) for p in sorted((ROOT / "configs" / cls.kind).glob("*.yaml"))]
+        """Every instance: all configs of the experiment, with all their seeds."""
+        configs = [yaml.safe_load(p.read_text()) for p in sorted((PAPER / "configs" / cls.kind).glob("*.yaml"))]
         return [cls(config, seed) for config in configs for seed in config["seeds"]]
 
     def cases(self):
@@ -99,7 +101,7 @@ class TopologyExperiment(Experiment):
 
 
 class ComparisonExperiment(TopologyExperiment):
-    """Partitioning strategies without a budget (Sections 5.3, 5.4 and 5.6)."""
+    """Partitioning strategies without a budget."""
 
     kind = "comparison"
 
@@ -121,7 +123,7 @@ class ComparisonExperiment(TopologyExperiment):
 
 
 class BudgetExperiment(TopologyExperiment):
-    """Strategies under a per-agent action-space budget C_max, and the oracle (Section 5.5)."""
+    """Strategies under a per-agent action-space budget C_max, and the oracle."""
 
     kind = "budget"
 
@@ -142,7 +144,7 @@ class BudgetExperiment(TopologyExperiment):
 
 
 class RuntimeExperiment(Experiment):
-    """Time to build and partition each graph against the number of tasks (Section 5.6). Run on an idle machine."""
+    """Time to build and partition each graph against the number of tasks. Run on an idle machine."""
 
     kind = "runtime"
     parallel = False
@@ -183,9 +185,9 @@ class RuntimeExperiment(Experiment):
 
 
 class FailureExample(Experiment):
-    """Two independent agents on one shared node, in the discrete-event simulator (Section 5.1).
+    """Two independent agents on one shared node, in the discrete-event simulator.
 
-    Needs github.com/gtzanet/workflow_simulator cloned into the repository root (see README).
+    Needs github.com/gtzanet/workflow_simulator (commit f040a16) cloned into the repository root.
     """
 
     kind = "failure_example"

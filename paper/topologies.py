@@ -1,4 +1,4 @@
-"""Random service-to-node placements (Section 5.2)."""
+"""Random service-to-node placements."""
 
 import itertools
 import random

@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from .experiments import ROOT
+from experiments import PAPER
 
 SETTINGS = {"uniform": "Uniform action sets {1,2,3}", "heterogeneous": "Heterogeneous action sets {2,3,4}"}
 OBJECTIVES = {"capacity": "Capacity\n(node-local)", "own-workflow": "B: own\nworkflow",
@@ -48,7 +48,7 @@ def table(experiments, results):
 
 
 def save(fig, name):
-    path = ROOT / "figures" / f"{name}.pdf"
+    path = PAPER / "figures" / f"{name}.pdf"
     path.parent.mkdir(exist_ok=True)
     fig.savefig(path, bbox_inches="tight", metadata={"CreationDate": None})
 

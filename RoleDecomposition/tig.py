@@ -1,4 +1,4 @@
-"""Task Interaction Graph: pairwise interaction of the tasks' effects on the KPIs (Section 4.3)."""
+"""Task Interaction Graph: pairwise interaction of the tasks' effects on the KPIs."""
 
 import math
 
